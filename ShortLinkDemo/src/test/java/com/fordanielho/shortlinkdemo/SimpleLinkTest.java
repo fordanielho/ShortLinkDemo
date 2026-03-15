@@ -1,8 +1,6 @@
 package com.fordanielho.shortlinkdemo;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fordanielho.service.impl.InMemoryLinkServiceImpl;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -23,7 +21,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc // 自动注入 MockMvc
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class) // 允许按顺序执行测试
-class LinkControllerTest {
+class SimpleLinkTest {
 
     @Autowired
     private MockMvc mockMvc;
