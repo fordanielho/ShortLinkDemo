@@ -8,11 +8,14 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicInteger;
 
-
-// 2. 基类
-
 /**
- * 盲盒短链
+ *
+ * 盲盒链接
+ *
+ * @author daniel.ho
+ * @date 2026年3月15日
+ * @version
+ *
  */
 @Data
 public class BlindBoxLink extends ShortLinkInfo {
@@ -28,7 +31,12 @@ public class BlindBoxLink extends ShortLinkInfo {
 
     @Override
     public String resolve() {
-        if (broken || remainingUses.get() <= 0) throw new RuntimeException("Blind box expired");
+        /**
+         * 判断奖池耗尽或者断链
+         */
+        if (broken || remainingUses.get() <= 0) {
+            throw new RuntimeException("Blind box expired");
+        }
         remainingUses.decrementAndGet();
         int index = ThreadLocalRandom.current().nextInt(urlList.size());
         return urlList.get(index);

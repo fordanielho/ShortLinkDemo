@@ -5,6 +5,10 @@ import lombok.Data;
 
 /**
  * 普通短链
+ * @author daniel.ho
+ * @date 2026年3月15日
+ * @version
+ *
  */
 @Data
 public class SimpleLink extends ShortLinkInfo {
